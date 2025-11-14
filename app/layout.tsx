@@ -1,4 +1,6 @@
 import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
+import DashboardLayout from '@/components/layout/DashboardLayout';
 import './globals.css';
 
 export const metadata = {
@@ -11,7 +13,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <AuthProvider>
-          {children}
+          <ToastProvider>
+            <DashboardLayout>
+              {children}
+            </DashboardLayout>
+          </ToastProvider>
         </AuthProvider>
       </body>
     </html>
